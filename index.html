@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Sportif — The Centre of Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-900: #1a0a3d;
+    --purple-800: #2d1569;
+    --purple-700: #3d1f8a;
+    --purple-600: #5228b5;
+    --purple-500: #6b3fd4;
+    --purple-400: #8f6de0;
+    --purple-200: #d4c5f5;
+    --purple-100: #ece7fd;
+    --purple-50: #f5f2ff;
+    --white: #ffffff;
+    --gray-50: #f8f8f7;
+    --gray-100: #f0eef8;
+    --gray-200: #e0dced;
+    --gray-400: #9896a4;
+    --gray-600: #5c5a66;
+    --gray-900: #1a1820;
+    --gold: #e8b84b;
+    --gold-light: #f7d98b;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--gray-900);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26, 10, 61, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--purple-600);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900; font-size: 18px; color: white; letter-spacing: -1px;
+  }
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 20px;
+    color: white; letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .nav-logo-sub {
+    font-family: var(--font-body);
+    font-size: 10px; color: var(--purple-200);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    display: block; padding: 0 1.1rem; height: 64px; line-height: 64px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 1.1rem; right: 1.1rem;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.2s ease;
+  }
+  .nav-links a:hover { color: white; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--purple-600) !important;
+    color: white !important; border-radius: 4px;
+    margin-left: 0.5rem; padding: 0 1.4rem !important;
+  }
+  .nav-cta:hover { background: var(--purple-500) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 8px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: white; border-radius: 2px; transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--purple-900); z-index: 99;
+    padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; padding: 0.75rem 2rem;
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); padding-left: 2.5rem; }
+
+  /* ── HERO ────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh; position: relative;
+    background: var(--purple-900);
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+        transparent 1px, transparent 40px
+      );
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-blob-1 {
+    width: 600px; height: 600px;
+    background: rgba(82, 40, 181, 0.35);
+    top: -100px; right: -100px;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+  .hero-blob-2 {
+    width: 400px; height: 400px;
+    background: rgba(107, 63, 212, 0.2);
+    bottom: -50px; left: 10%;
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -30px) scale(1.05); }
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+    padding-top: 120px; padding-bottom: 80px;
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232, 184, 75, 0.15);
+    border: 1px solid rgba(232, 184, 75, 0.3);
+    border-radius: 3px; padding: 4px 12px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow span {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 900; line-height: 0.9;
+    color: white; text-transform: uppercase;
+    letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: normal; color: var(--gold);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 17px; line-height: 1.7;
+    color: rgba(255,255,255,0.65); max-width: 460px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--purple-900);
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 4px; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: white;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 4px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.6);
+    transform: translateY(-2px);
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 900; color: white; line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-top: 4px;
+  }
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-cards-stack {
+    position: relative; width: 340px; height: 400px;
+  }
+  .sport-card {
+    position: absolute; border-radius: 16px; padding: 1.5rem;
+    color: white; overflow: hidden;
+    animation: cardFloat var(--dur) ease-in-out infinite var(--delay);
+  }
+  @keyframes cardFloat {
+    0%,100% { transform: translateY(0) rotate(var(--rot)); }
+    50% { transform: translateY(-12px) rotate(var(--rot)); }
+  }
+  .sport-card-football {
+    width: 200px; height: 240px; top: 0; left: 0;
+    background: linear-gradient(135deg, #3d1f8a, #6b3fd4);
+    --rot: -4deg; --dur: 5s; --delay: 0s;
+    box-shadow: 0 20px 60px rgba(82,40,181,0.5);
+  }
+  .sport-card-cricket {
+    width: 200px; height: 220px; top: 60px; right: 0;
+    background: linear-gradient(135deg, #1a0a3d, #3d1f8a);
+    --rot: 3deg; --dur: 6s; --delay: 0.5s;
+    box-shadow: 0 20px 60px rgba(26,10,61,0.6);
+  }
+  .sport-card-badminton {
+    width: 190px; height: 200px; bottom: 0; left: 50px;
+    background: linear-gradient(135deg, #5228b5, #8f6de0);
+    --rot: 1deg; --dur: 7s; --delay: 1s;
+    box-shadow: 0 20px 60px rgba(82,40,181,0.4);
+  }
+  .sport-card-icon {
+    font-size: 40px; margin-bottom: 0.75rem; display: block;
+  }
+  .sport-card-name {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sport-card-desc {
+    font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;
+  }
+  .sport-card-badge {
+    display: inline-block; margin-top: 0.75rem;
+    background: rgba(232,184,75,0.2); border: 1px solid rgba(232,184,75,0.4);
+    color: var(--gold); font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 3px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* ── SECTION BASE ─────────────────────────────── */
+  section { position: relative; }
+  .section-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .section-tag-line {
+    width: 32px; height: 2px; background: var(--purple-600);
+  }
+  .section-tag-text {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--purple-600);
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: 0.95; letter-spacing: -0.02em;
+    color: var(--purple-900);
+  }
+  .section-heading em { font-style: normal; color: var(--purple-600); }
+
+  /* ── ABOUT ─────────────────────────────────────── */
+  .about-section {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-box {
+    width: 100%; aspect-ratio: 4/3;
+    background: var(--purple-800);
+    border-radius: 16px; overflow: hidden;
+    position: relative;
+  }
+  .about-img-box img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,10,61,0.8) 0%, transparent 50%);
+  }
+  .about-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--purple-800), var(--purple-600));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .about-img-placeholder span { font-size: 64px; }
+  .about-img-placeholder p {
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .about-year-badge {
+    position: absolute; top: -16px; right: -16px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--gold); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(232,184,75,0.4);
+  }
+  .about-year-badge-num {
+    font-family: var(--font-display); font-size: 26px;
+    font-weight: 900; color: var(--purple-900); line-height: 1;
+  }
+  .about-year-badge-label {
+    font-size: 10px; font-weight: 600; color: var(--purple-900);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .about-content .section-heading { margin: 0.5rem 0 1.5rem; }
+  .about-content p {
+    font-size: 16px; line-height: 1.8; color: var(--gray-600); margin-bottom: 1.25rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 12px; padding: 1rem;
+    background: var(--purple-50); border-radius: 10px;
+    border: 1px solid var(--purple-100);
+  }
+  .about-feature-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--purple-600); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .about-feature-title {
+    font-weight: 600; font-size: 13px; color: var(--purple-900);
+  }
+  .about-feature-desc {
+    font-size: 12px; color: var(--gray-400); margin-top: 2px; line-height: 1.5;
+  }
+
+  /* ── SPORTS ─────────────────────────────────────── */
+  .sports-section {
+    padding: 120px 0;
+    background: var(--purple-900);
+    overflow: hidden;
+  }
+  .sports-section .section-tag-line { background: var(--gold); }
+  .sports-section .section-tag-text { color: var(--gold); }
+  .sports-section .section-heading { color: white; }
+  .sports-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .sports-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .sport-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    cursor: pointer; text-decoration: none;
+    display: block;
+    position: relative; overflow: hidden;
+  }
+  .sport-panel::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--purple-600);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .sport-panel:hover {
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-6px);
+    border-color: rgba(255,255,255,0.15);
+  }
+  .sport-panel:hover::before { transform: scaleX(1); }
+  .sport-panel-icon {
+    font-size: 48px; display: block; margin-bottom: 1.25rem;
+    filter: drop-shadow(0 4px 12px rgba(107,63,212,0.4));
+  }
+  .sport-panel-name {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 900; color: white;
+    text-transform: uppercase; letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+  }
+  .sport-panel-desc {
+    font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .sport-panel-meta {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .sport-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 3px;
+    background: rgba(107,63,212,0.25); color: var(--purple-200);
+    border: 1px solid rgba(107,63,212,0.4);
+  }
+  .sport-panel-arrow {
+    position: absolute; bottom: 2rem; right: 2rem;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.4); font-size: 16px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .sport-panel:hover .sport-panel-arrow {
+    background: var(--purple-600); color: white;
+  }
+
+  /* ── MATCHES ─────────────────────────────────────── */
+  .matches-section { padding: 120px 0; background: var(--gray-50); }
+  .matches-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2.5rem;
+  }
+  .matches-tabs {
+    display: flex; gap: 4px; background: var(--gray-200);
+    border-radius: 8px; padding: 4px;
+  }
+  .match-tab {
+    padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: all 0.2s; background: none;
+    color: var(--gray-400);
+  }
+  .match-tab.active {
+    background: white; color: var(--purple-800);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+  .matches-list { display: flex; flex-direction: column; gap: 1rem; }
+  .match-card {
+    background: white; border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    display: grid; grid-template-columns: 1fr auto 1fr auto;
+    align-items: center; gap: 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .match-card:hover {
+    box-shadow: 0 8px 30px rgba(82,40,181,0.1);
+    transform: translateY(-2px);
+  }
+  .match-team {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .match-team.away { flex-direction: row-reverse; }
+  .match-team-logo {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--purple-100); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .match-team-name {
+    font-weight: 600; font-size: 15px; color: var(--gray-900);
+  }
+  .match-team-type {
+    font-size: 11px; color: var(--gray-400); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-top: 2px;
+  }
+  .match-team.away .match-team-name { text-align: right; }
+  .match-team.away .match-team-type { text-align: right; }
+  .match-score {
+    text-align: center; min-width: 80px;
+  }
+  .match-score-num {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 900; color: var(--purple-900);
+    letter-spacing: 0.05em;
+  }
+  .match-score-label {
+    font-size: 10px; color: var(--gray-400); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-top: 2px;
+  }
+  .match-score-live {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    background: #ef4444; color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    margin-top: 4px; animation: pulse 1.5s infinite;
+  }
+  .match-meta { text-align: right; min-width: 120px; }
+  .match-date {
+    font-size: 12px; font-weight: 600; color: var(--purple-600);
+  }
+  .match-venue {
+    font-size: 12px; color: var(--gray-400); margin-top: 3px;
+  }
+  .match-sport-badge {
+    display: inline-block; margin-top: 6px;
+    padding: 2px 8px; border-radius: 3px;
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .badge-football { background: rgba(82,40,181,0.1); color: var(--purple-700); }
+  .badge-cricket { background: rgba(232,184,75,0.15); color: #a07220; }
+  .badge-badminton { background: rgba(16,185,129,0.1); color: #065f46; }
+
+  /* ── ACHIEVEMENTS ─────────────────────────────── */
+  .achievements-section {
+    padding: 120px 0;
+    background: white;
+  }
+  .achievements-header { margin-bottom: 3rem; }
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .achievement-card {
+    padding: 2rem; background: var(--purple-50);
+    border-radius: 14px; border: 1px solid var(--purple-100);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+  }
+  .achievement-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(82,40,181,0.12);
+  }
+  .achievement-icon {
+    font-size: 40px; display: block; margin-bottom: 1rem;
+  }
+  .achievement-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 800; color: var(--purple-900);
+    text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.5rem;
+  }
+  .achievement-desc {
+    font-size: 13px; color: var(--gray-400); line-height: 1.6;
+  }
+  .achievement-year {
+    display: inline-block; margin-top: 1rem;
+    font-size: 11px; font-weight: 700; color: var(--purple-600);
+    background: white; border: 1px solid var(--purple-200);
+    padding: 3px 10px; border-radius: 20px; letter-spacing: 0.1em;
+  }
+
+  /* ── PARTNERS ─────────────────────────────────── */
+  .partners-section {
+    padding: 80px 0;
+    background: var(--purple-900);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .partners-label {
+    text-align: center; margin-bottom: 2.5rem;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+  }
+  .partners-track-outer { overflow: hidden; }
+  .partners-track {
+    display: flex; gap: 3rem; align-items: center;
+    animation: scroll 20s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .partner-item {
+    flex-shrink: 0; padding: 0.75rem 1.5rem;
+    background: rgba(255,255,255,0.05); border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 14px; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── CONTACT ──────────────────────────────────── */
+  .contact-section { padding: 120px 0; background: var(--gray-50); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contact-info-title {
+    font-family: var(--font-display); font-size: 48px; font-weight: 900;
+    color: var(--purple-900); text-transform: uppercase;
+    line-height: 0.95; margin: 0.5rem 0 1.5rem;
+  }
+  .contact-info-desc {
+    font-size: 16px; color: var(--gray-600); line-height: 1.7; margin-bottom: 2rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 1rem 1.25rem; background: white; border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .contact-item-icon {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: var(--purple-600); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--gray-400); margin-bottom: 3px;
+  }
+  .contact-item-value {
+    font-size: 14px; font-weight: 500; color: var(--gray-900);
+  }
+  .contact-form-box {
+    background: white; border-radius: 16px; padding: 2.5rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 4px 24px rgba(82,40,181,0.06);
+  }
+  .form-title {
+    font-family: var(--font-display); font-size: 24px; font-weight: 800;
+    color: var(--purple-900); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-label {
+    font-size: 12px; font-weight: 600; color: var(--gray-600);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 11px 14px;
+    background: var(--gray-50); border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px; font-size: 14px; font-family: var(--font-body);
+    color: var(--gray-900); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--purple-600);
+    box-shadow: 0 0 0 3px rgba(82,40,181,0.1);
+    background: white;
+  }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; margin-top: 0.5rem;
+    padding: 14px 24px; background: var(--purple-700);
+    color: white; font-family: var(--font-display);
+    font-weight: 700; font-size: 16px; letter-spacing: 0.08em;
+    text-transform: uppercase; border: none; border-radius: 8px;
+    cursor: pointer; transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--purple-600); transform: translateY(-1px); }
+  .form-success {
+    display: none; text-align: center; padding: 1rem;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 8px; color: #065f46; font-size: 14px; font-weight: 500;
+  }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--gray-900); color: white;
+    padding: 60px 0 0;
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 2rem 3rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display); font-size: 24px; font-weight: 900;
+    text-transform: uppercase; color: white; margin-bottom: 0.5rem;
+  }
+  .footer-brand-desc {
+    font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7;
+    margin-bottom: 1.5rem; max-width: 260px;
+  }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 15px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .social-btn:hover {
+    background: var(--purple-600); color: white;
+    border-color: var(--purple-600);
+  }
+  .footer-col-title {
+    font-family: var(--font-display); font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4); margin-bottom: 1.25rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a {
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 14px; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.25rem 2rem; max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+  .footer-charity {
+    font-size: 12px; color: rgba(255,255,255,0.25);
+  }
+
+  /* ── SCROLL ANIMATIONS ────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .sports-grid { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { padding-top: 100px; }
+    .sports-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .sports-grid { grid-template-columns: 1fr; }
+    .matches-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .match-card {
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-rows: auto auto;
+    }
+    .match-meta { grid-column: 1/-1; text-align: left; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 0.75rem; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+  <img src="https://static.wixstatic.com/media/d01148_05322d11115042fa9678be77dbd0e9cf~mv2.png/v1/fill/w_116,h_116,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/sportif%20logo%202%20copy%20without%20%20%20ribbon.png" alt="London Sportif Logo" style="height: 70px;">
+  <div>
+        <div class="nav-logo-text">London Sportif</div>
+        <div class="nav-logo-sub">Est. 2017 · London</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#sports">Clubs</a></li>
+      <li><a href="#matches">Matches</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSebTWtMMdmsc1cCsRTGoffuJWeLgzbc_93jrP8mIlyDHY_Ibw/viewform" class="nav-cta" target="_blank">Join Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#sports" onclick="closeMobile()">Clubs</a>
+  <a href="#matches" onclick="closeMobile()">Matches</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSebTWtMMdmsc1cCsRTGoffuJWeLgzbc_93jrP8mIlyDHY_Ibw/viewform" target="_blank">Join Us →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span>East London · Est. 2017</span>
+      </div>
+      <h1 class="hero-title">
+        The Centre
+        <em>Of Sports</em>
+        London
+      </h1>
+      <p class="hero-desc">
+        A multi-sports community club in the heart of East London — uniting youth and adults through football, cricket, and badminton since 2017.
+      </p>
+      <div class="hero-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSebTWtMMdmsc1cCsRTGoffuJWeLgzbc_93jrP8mIlyDHY_Ibw/viewform" target="_blank" class="btn-primary">
+          Register Now →
+        </a>
+        <a href="#sports" class="btn-secondary">Explore Clubs</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Sports Clubs</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">7+</div>
+          <div class="hero-stat-label">Years Active</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100+</div>
+          <div class="hero-stat-label">Members</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">Community</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-cards-stack">
+        <div class="sport-card sport-card-football">
+          <span class="sport-card-icon">⚽</span>
+          <div class="sport-card-name">Football</div>
+          <div class="sport-card-desc">Weekdays & weekends</div>
+          <span class="sport-card-badge">FA Affiliated</span>
+        </div>
+        <div class="sport-card sport-card-cricket">
+          <span class="sport-card-icon">🏏</span>
+          <div class="sport-card-name">Cricket</div>
+          <div class="sport-card-desc">Summer season</div>
+          <span class="sport-card-badge">ECB Registered</span>
+        </div>
+        <div class="sport-card sport-card-badminton">
+          <span class="sport-card-icon">🏸</span>
+          <div class="sport-card-name">Badminton</div>
+          <div class="sport-card-desc">Junior & adult sessions</div>
+          <span class="sport-card-badge">BE Affiliated</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-box">
+          <div class="about-img-placeholder">
+            <span>🏅</span>
+            <p>London Sportif</p>
+          </div>
+        </div>
+        <div class="about-year-badge">
+          <div class="about-year-badge-num">2017</div>
+          <div class="about-year-badge-label">Founded</div>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">Who We Are</span>
+        </div>
+        <h2 class="section-heading">About <em>Us</em></h2>
+        <p>
+          London Sportif was established in 2017 in the East End of London. We were created with a clear mission: to bring the youth and adults of our community together through sport.
+        </p>
+        <p>
+          We run three active sports clubs — badminton, cricket, and football — all of which take place regularly on both weekdays and weekends. Our badminton programme includes dedicated junior sessions alongside adult play.
+        </p>
+        <p>
+          We are proudly affiliated with Sport England, The FA, Badminton England, and the ECB. Our plans continue to grow, including launching women's sport sessions.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">⚽</div>
+            <div>
+              <div class="about-feature-title">Football</div>
+              <div class="about-feature-desc">FA affiliated — all ages</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🏏</div>
+            <div>
+              <div class="about-feature-title">Cricket</div>
+              <div class="about-feature-desc">ECB registered — summer</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🏸</div>
+            <div>
+              <div class="about-feature-title">Badminton</div>
+              <div class="about-feature-desc">Junior & adult sessions</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🏆</div>
+            <div>
+              <div class="about-feature-title">Tournaments</div>
+              <div class="about-feature-desc">Multiple titles won</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="sports-section" id="sports">
+  <div class="section-inner">
+    <div class="sports-header">
+      <div class="reveal">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">Our Sports</span>
+        </div>
+        <h2 class="section-heading" style="color:white;">Join a <em style="color:var(--gold)">Club</em></h2>
+      </div>
+      <a href="#contact" class="btn-secondary reveal">View all sessions →</a>
+    </div>
+    <div class="sports-grid">
+      <a href="https://www.londonsportif.com/blank-8" target="_blank" class="sport-panel reveal">
+        <span class="sport-panel-icon">⚽</span>
+        <div class="sport-panel-name">Football</div>
+        <p class="sport-panel-desc">Competitive football for all ages. Weekday and weekend sessions, league participation, and youth development programmes.</p>
+        <div class="sport-panel-meta">
+          <span class="sport-tag">All Ages</span>
+          <span class="sport-tag">FA Affiliated</span>
+          <span class="sport-tag">Weekly</span>
+        </div>
+        <div class="sport-panel-arrow">→</div>
+      </a>
+      <a href="https://www.londonsportif.com/blank-7" target="_blank" class="sport-panel reveal reveal-delay-2">
+        <span class="sport-panel-icon">🏏</span>
+        <div class="sport-panel-name">Cricket</div>
+        <p class="sport-panel-desc">Summer cricket with ECB backing. Matches, training, and community games throughout the season in East London.</p>
+        <div class="sport-panel-meta">
+          <span class="sport-tag">Summer Season</span>
+          <span class="sport-tag">ECB Registered</span>
+        </div>
+        <div class="sport-panel-arrow">→</div>
+      </a>
+      <a href="https://www.londonsportif.com/blank-6" target="_blank" class="sport-panel reveal reveal-delay-3">
+        <span class="sport-panel-icon">🏸</span>
+        <div class="sport-panel-name">Badminton</div>
+        <p class="sport-panel-desc">Junior and adult badminton sessions with Badminton England affiliation. Regular courts, coaching, and fun social games.</p>
+        <div class="sport-panel-meta">
+          <span class="sport-tag">Junior Sessions</span>
+          <span class="sport-tag">Adults Welcome</span>
+          <span class="sport-tag">BE Affiliated</span>
+        </div>
+        <div class="sport-panel-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHES -->
+<section class="matches-section" id="matches">
+  <div class="section-inner">
+    <div class="matches-header">
+      <div class="reveal">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">Fixtures & Results</span>
+        </div>
+        <h2 class="section-heading">Matches & <em>Events</em></h2>
+      </div>
+      <div class="matches-tabs reveal">
+        <button class="match-tab active" onclick="filterMatches('all', this)">All</button>
+        <button class="match-tab" onclick="filterMatches('football', this)">Football</button>
+        <button class="match-tab" onclick="filterMatches('cricket', this)">Cricket</button>
+        <button class="match-tab" onclick="filterMatches('badminton', this)">Badminton</button>
+      </div>
+    </div>
+    <div class="matches-list" id="matchesList">
+      <!-- JS populated -->
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements-section" id="achievements">
+  <div class="section-inner">
+    <div class="achievements-header reveal">
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span class="section-tag-text">Our Record</span>
+      </div>
+      <h2 class="section-heading">Success & <em>Achievements</em></h2>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <span class="achievement-icon">🏆</span>
+        <div class="achievement-title">League Champions</div>
+        <p class="achievement-desc">Multiple domestic league titles across our football programme</p>
+        <span class="achievement-year">Football</span>
+      </div>
+      <div class="achievement-card reveal reveal-delay-1">
+        <span class="achievement-icon">🥇</span>
+        <div class="achievement-title">Tournament Winners</div>
+        <p class="achievement-desc">Regional cricket tournament victories in East London leagues</p>
+        <span class="achievement-year">Cricket</span>
+      </div>
+      <div class="achievement-card reveal reveal-delay-2">
+        <span class="achievement-icon">🌟</span>
+        <div class="achievement-title">Community Award</div>
+        <p class="achievement-desc">Recognised for outstanding contribution to sports in Tower Hamlets</p>
+        <span class="achievement-year">Community</span>
+      </div>
+      <div class="achievement-card reveal reveal-delay-3">
+        <span class="achievement-icon">📈</span>
+        <div class="achievement-title">Growing Strong</div>
+        <p class="achievement-desc">From founding in 2017 to 100+ active members across 3 sports</p>
+        <span class="achievement-year">2017–Present</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section">
+  <div class="section-inner">
+    <p class="partners-label">Principal & Official Partners</p>
+    <div class="partners-track-outer">
+      <div class="partners-track" id="partnersTrack">
+        <div class="partner-item">The FA</div>
+        <div class="partner-item">Sport England</div>
+        <div class="partner-item">ECB</div>
+        <div class="partner-item">Badminton England</div>
+        <div class="partner-item">Canary Wharf Group</div>
+        <div class="partner-item">Tower Hamlets</div>
+        <div class="partner-item">Middlesex CCL</div>
+        <div class="partner-item">Local Giving</div>
+        <div class="partner-item">The FA</div>
+        <div class="partner-item">Sport England</div>
+        <div class="partner-item">ECB</div>
+        <div class="partner-item">Badminton England</div>
+        <div class="partner-item">Canary Wharf Group</div>
+        <div class="partner-item">Tower Hamlets</div>
+        <div class="partner-item">Middlesex CCL</div>
+        <div class="partner-item">Local Giving</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">Get In Touch</span>
+        </div>
+        <h2 class="contact-info-title">Talk To <em style="color:var(--purple-600)">Us</em></h2>
+        <p class="contact-info-desc">
+          For any inquiries, questions, or to join one of our clubs, reach out. We'd love to hear from you.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">Duru House, 101 Commercial Road, London E1 1RD</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">info@londonsportif.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📋</div>
+            <div>
+              <div class="contact-item-label">Charity No.</div>
+              <div class="contact-item-value">1212734</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <div class="contact-item-label">Social Media</div>
+              <div class="contact-item-value" style="display:flex;gap:8px;margin-top:4px;">
+                <a href="https://www.facebook.com/Londonsportif/" target="_blank" class="social-btn">f</a>
+                <a href="https://www.instagram.com/londonsportif/" target="_blank" class="social-btn">in</a>
+                <a href="https://www.youtube.com/channel/UC9OYX-s0MhDb4ZS4xY5WEaw" target="_blank" class="social-btn">▶</a>
+                <a href="https://www.twitter.com/londonsportiffc" target="_blank" class="social-btn">𝕏</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="contact-form-box">
+          <div class="form-title">Send a Message</div>
+          <div class="form-grid" id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" id="fname" placeholder="First name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="femail" placeholder="your@email.com">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Sport of Interest</label>
+              <select class="form-select" id="fsport">
+                <option value="">Select a sport...</option>
+                <option>Football</option>
+                <option>Cricket</option>
+                <option>Badminton</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" id="fmsg" placeholder="Write your message..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button class="form-submit" onclick="submitForm()">Send Message →</button>
+            </div>
+          </div>
+          <div class="form-success" id="formSuccess">
+            ✓ Thanks for your message! We'll get back to you shortly.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">London Sportif</div>
+      <p class="footer-brand-desc">
+        A multi-sports community club in the heart of East London. Registered charity No. 1212734.
+      </p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Londonsportif/" target="_blank" class="social-btn">f</a>
+        <a href="https://www.instagram.com/londonsportif/" target="_blank" class="social-btn">in</a>
+        <a href="https://www.youtube.com/channel/UC9OYX-s0MhDb4ZS4xY5WEaw" target="_blank" class="social-btn">▶</a>
+        <a href="https://www.twitter.com/londonsportiffc" target="_blank" class="social-btn">𝕏</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#sports">Our Clubs</a></li>
+        <li><a href="#matches">Matches</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Sports</div>
+      <ul class="footer-links">
+        <li><a href="https://www.londonsportif.com/blank-8" target="_blank">Football</a></li>
+        <li><a href="https://www.londonsportif.com/blank-7" target="_blank">Cricket</a></li>
+        <li><a href="https://www.londonsportif.com/blank-6" target="_blank">Badminton</a></li>
+        <li><a href="https://www.londonsportif.com/matches-results" target="_blank">Results</a></li>
+        <li><a href="https://teamwear.nxt-sports.com/shop/london-sportif-cc" target="_blank">Shop</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Partners</div>
+      <ul class="footer-links">
+        <li><a href="https://www.thefa.com" target="_blank">The FA</a></li>
+        <li><a href="https://www.sportengland.org" target="_blank">Sport England</a></li>
+        <li><a href="https://www.ecb.co.uk" target="_blank">ECB</a></li>
+        <li><a href="https://www.badmintonengland.co.uk" target="_blank">Badminton England</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 London Sportif. All rights reserved.</span>
+    <span class="footer-charity">Registered Charity No. 1212734 · Est. 2017 in East London</span>
+  </div>
+</footer>
+
+<script>
+  /* Hamburger */
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  function closeMobile() { mob.classList.remove('open'); }
+
+  /* Matches data */
+  const matches = [
+    { sport: 'football', home: 'London Sportif FC', away: 'East Ham United', score: '3 – 1', date: 'Sat 12 Apr 2025', venue: 'Victoria Park, E9', result: 'win' },
+    { sport: 'cricket', home: 'London Sportif CC', away: 'Stepney CC', score: '186 – 142', date: 'Sun 20 Apr 2025', venue: 'Mile End Park, E3', result: 'win' },
+    { sport: 'badminton', home: 'London Sportif', away: 'Canary Wharf BC', score: 'Upcoming', date: 'Sat 26 Apr 2025', venue: 'Duru House, E1', result: 'upcoming' },
+    { sport: 'football', home: 'Bethnal Green FC', away: 'London Sportif FC', score: '1 – 2', date: 'Sat 5 Apr 2025', venue: 'Globe Road, E2', result: 'win' },
+    { sport: 'cricket', home: 'Tower Hamlets CC', away: 'London Sportif CC', score: '160 – 175', date: 'Sun 30 Mar 2025', venue: 'Weavers Fields, E2', result: 'win' },
+  ];
+
+  function renderMatches(filter = 'all') {
+    const list = document.getElementById('matchesList');
+    const filtered = filter === 'all' ? matches : matches.filter(m => m.sport === filter);
+    list.innerHTML = filtered.map(m => `
+      <div class="match-card" data-sport="${m.sport}">
+        <div class="match-team home">
+          <div class="match-team-logo">${m.sport === 'football' ? '⚽' : m.sport === 'cricket' ? '🏏' : '🏸'}</div>
+          <div>
+            <div class="match-team-name">${m.home}</div>
+            <div class="match-team-type">Home</div>
+          </div>
+        </div>
+        <div class="match-score">
+          <div class="match-score-num">${m.score}</div>
+          <div class="match-score-label">${m.result === 'upcoming' ? 'Upcoming' : 'Full Time'}</div>
+          ${m.result === 'upcoming' ? '<div class="match-score-live">SOON</div>' : ''}
+        </div>
+        <div class="match-team away">
+          <div class="match-team-logo">${m.sport === 'football' ? '⚽' : m.sport === 'cricket' ? '🏏' : '🏸'}</div>
+          <div>
+            <div class="match-team-name">${m.away}</div>
+            <div class="match-team-type">Away</div>
+          </div>
+        </div>
+        <div class="match-meta">
+          <div class="match-date">📅 ${m.date}</div>
+          <div class="match-venue">📍 ${m.venue}</div>
+          <span class="match-sport-badge badge-${m.sport}">${m.sport}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMatches(sport, btn) {
+    document.querySelectorAll('.match-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderMatches(sport);
+  }
+  renderMatches();
+
+  /* Contact form */
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    if (!name || !email) { alert('Please fill in your name and email.'); return; }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  /* Scroll reveal */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* Navbar scroll effect */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(26,10,61,1)';
+    } else {
+      nav.style.background = 'rgba(26,10,61,0.97)';
+    }
+  });
+</script>
+</body>
+</html>
